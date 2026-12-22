@@ -36,6 +36,11 @@
       color: #444;
       margin-bottom: 2rem;
     }
+    .controls {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
     button {
       font-size: 1.25rem;
       padding: 0.6rem 2rem;
@@ -59,7 +64,10 @@
     <h1>Sonnet 18: one line at a time</h1>
     <p id="line" aria-live="polite"></p>
     <p id="counter"></p>
-    <button id="next" type="button">Next</button>
+    <div class="controls">
+      <button id="prev" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+    </div>
   </main>
 
   <script>
@@ -87,6 +95,7 @@ So long lives this, and this gives life to thee.`;
     const lineEl = document.getElementById("line");
     const counterEl = document.getElementById("counter");
     const nextButton = document.getElementById("next");
+    const prevButton = document.getElementById("prev");
 
     // Show the current line and counter.
     function render() {
@@ -98,6 +107,14 @@ So long lives this, and this gives life to thee.`;
     nextButton.addEventListener("click", () => {
       index = (index + 1) % lines.length;
       render();
+    });
+
+    // Go back one line; on the first line, stay there (no wraparound).
+    prevButton.addEventListener("click", () => {
+      if (index > 0) {
+        index = index - 1;
+        render();
+      }
     });
 
     render();
